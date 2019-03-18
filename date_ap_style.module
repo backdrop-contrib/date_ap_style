@@ -128,8 +128,8 @@ function date_ap_style_field_formatter_view($entity_type, $entity, $field, $inst
           $value2 = date_local_date($item, $timezone, $field, $instance, $part = 'value2');
           $value2_local = date_format_date($value2, $type = 'custom', $format = 'Y-m-d H:i:s');
           $value2 = date_ap_style_ap_date_string($value2_local, $settings);
+          $value2_time = date_ap_style_time_string($value2_local, $settings);
           if ($settings['show_time']) {
-            $value2_time = date_ap_style_time_string($value2_local, $settings);
             if ($value == $value2) {
               if ($value_time == $value2_time && $settings['use_all_day'] && strcasecmp($value2_time, 'midnight') == 0) {
                 if ($settings['date_time']) {
@@ -140,7 +140,21 @@ function date_ap_style_field_formatter_view($entity_type, $entity, $field, $inst
                 }
               }
               elseif ($settings['date_time']) {
-                $element[$delta] = array('#markup' => $value . ' ' . $value_time . ' to ' . $value2_time);
+                // If the start and end time are the same time when the date is
+                // the same, no need to show the same time twice. This
+                // condition shows the time AFTER the date.
+                if ($value_time == $value2_time) {
+                  $element[$delta] = array('#markup' => $value . ' ' . $value_time);
+                }
+                else {
+                  $element[$delta] = array('#markup' => $value . ' ' . $value_time . ' to ' . $value2_time);
+                }
+              }
+              // If the start and end time are the same time when the date is
+              // the same, no need to show the same time twice. This condition
+              // shows the time BEFORE the date.
+              elseif ($value_time == $value2_time) {
+                $element[$delta] = array('#markup' => $value_time . ' ' . $value);
               }
               else {
                 $element[$delta] = array('#markup' => $value_time . ' to ' . $value2_time . ' ' . $value);
