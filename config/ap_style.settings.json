@@ -1,0 +1,14 @@
+{
+    "_config_name": "ap_style.settings",
+    "_module": "date_ap_style",
+    "date_ap_style_defaults": {
+        "use_year": 0,
+        "use_today": 0,
+        "cap_today": 0,
+        "use_dow": 0,
+        "show_time": 0,
+        "cap_noon": 0,
+        "use_all_day": 0,
+        "date_time": 0
+    }
+}

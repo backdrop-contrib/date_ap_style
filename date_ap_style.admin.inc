@@ -1,5 +1,4 @@
 <?php
-
 /**
  * @file
  * Publication date administration forms.
@@ -9,6 +8,7 @@
  * Date AP Style administration page for callback.
  */
 function date_ap_style_admin_form($form, &$form_state) {
+  $form['#config'] = 'ap_style.settings';
   $form['ap_style_config'] = array(
     '#type' => 'fieldset',
     '#title' => t('AP Style Date Display Settings'),
@@ -16,6 +16,7 @@ function date_ap_style_admin_form($form, &$form_state) {
     '#collapsible' => FALSE,
     '#collapsed' => FALSE,
   );
+  $config = config('ap_style.settings');
   $form['ap_style_config']['date_ap_style_defaults'] = array(
     '#type' => 'checkboxes',
     '#title' => t('Display Options'),
@@ -29,7 +30,7 @@ function date_ap_style_admin_form($form, &$form_state) {
       'use_all_day' => t('Show "All Day" instead of midnight'),
       'date_time' => t('Use date before time'),
     ),
-    '#default_value' => variable_get('date_ap_style_defaults', array()),
+    '#default_value' => $config->get('date_ap_style_defaults'),
   );
 
   return system_settings_form($form);

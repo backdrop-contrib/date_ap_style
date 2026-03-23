@@ -1,5 +1,4 @@
 <?php
-
 /**
  * @file
  * Provides views handler for AP date style.
@@ -26,7 +25,7 @@ function date_ap_style_views_data_alter(&$data) {
 function date_ap_style_views_handlers() {
   return array(
     'info' => array(
-      'path' => drupal_get_path('module', 'date_ap_style') . '/includes/views/handlers',
+      'path' => backdrop_get_path('module', 'date_ap_style') . '/includes/views/handlers',
     ),
     'handlers' => array(
       'date_ap_style_handler_field_date' => array(

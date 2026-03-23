@@ -1,5 +1,4 @@
 <?php
-
 /**
  * @file
  * A handler to display dates in AP style.
@@ -16,7 +15,8 @@ class date_ap_style_handler_field_date extends views_handler_field_date {
   function option_definition() {
     $options = parent::option_definition();
 
-    $options['date_ap_style_output'] = array('default' => variable_get('date_ap_style_defaults', array()));
+    $options['date_ap_style_use_default'] = array('default' => TRUE);
+    //$options['date_ap_style_output'] = array('default' => variable_get('date_ap_style_defaults', array()));
 
     return $options;
   }
@@ -27,6 +27,17 @@ class date_ap_style_handler_field_date extends views_handler_field_date {
   function options_form(&$form, &$form_state) {
     parent::options_form($form, $form_state);
     $form['date_format']['#options']['date_ap_style'] = t('AP Date Style');
+    $default = TRUE;
+    if (isset($this->options['date_ap_style_use_default'])) {
+      $default = $this->options['date_ap_style_use_default'];
+    }
+    $form['date_ap_style_use_default'] = array(
+      '#type' => 'checkbox',
+      '#title' => t('Use global display options'),
+      '#default_value' => $default,
+      '#dependency' => array('edit-options-date-format' => array('date_ap_style')),
+    );
+    /*
     $form['date_ap_style_output'] = array(
       '#type' => 'checkboxes',
       '#title' => t('Display Options'),
@@ -42,8 +53,10 @@ class date_ap_style_handler_field_date extends views_handler_field_date {
         'show_time' => 0,
         'date_time' => 0,
       )),
+      '#dependency' => array('edit-options-settings-date-ap-style-use-default' => FALSE),
       '#dependency' => array('edit-options-date-format' => array('date_ap_style')),
     );
+    */
   }
 
   /**

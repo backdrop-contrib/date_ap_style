@@ -1,41 +1,29 @@
 <?php
-
 /**
  * @file
  * Formats dates and times to use "AP" Style.
  */
 
 /**
- * Implements hook_help().
+ * Impelements hook_config_info().
  */
-function date_ap_style_help($path, $arg) {
-  switch ($path) {
-    case 'admin/help#date_ap_style':
+function date_ap_style_config_info() {
+  // If this configuration file points to one particular file, a "name" key
+  // will display that exact string for that file.
+  $prefixes['date_ap_style.settings'] = array(
+    'label' => t('Date AP Style'),
+    'group' => t('Configuration'),
+  );
+  return $prefixes;
+}
 
-      $filepath = dirname(__FILE__) . '/README.md';
-      if (file_exists($filepath)) {
-        $readme = file_get_contents($filepath);
-      }
-      if (!isset($readme)) {
-        return NULL;
-      }
-      if (module_exists('markdown')) {
-        $filters = module_invoke('markdown', 'filter_info');
-        $info = $filters['filter_markdown'];
-
-        if (function_exists($info['process callback'])) {
-          $output = $info['process callback']($readme, NULL);
-        }
-        else {
-          $output = '<pre>' . $readme . '</pre>';
-        }
-      }
-      else {
-        $output = '<pre>' . $readme . '</pre>';
-      }
-
-      return $output;
-  }
+/**
+ * Implements hook_autoload_info().
+ */
+function date_ap_style_autoload_info() {
+  return array(
+    'date_ap_style_handler_field_date' => 'includes/date_ap_style_handler_field_date.inc',
+  );
 }
 
 /**
@@ -57,10 +45,10 @@ function date_ap_style_menu() {
   $items['admin/config/content/date-ap-style'] = array(
     'title' => 'AP Style Date Display Settings',
     'description' => 'Configure AP date style default settings when using the AP date style format.',
-    'page callback' => 'drupal_get_form',
+    'page callback' => 'backdrop_get_form',
     'page arguments' => array('date_ap_style_admin_form'),
     'access arguments' => array('administer ap style settings'),
-    'file' => 'includes/ap_date.admin.inc',
+    'file' => 'date_ap_style.admin.inc',
   );
 
   return $items;
@@ -72,7 +60,7 @@ function date_ap_style_menu() {
 function date_ap_style_views_api() {
   return array(
     'api' => 3,
-    'path' => drupal_get_path('module', 'date_ap_style'),
+    'path' => backdrop_get_path('module', 'date_ap_style'),
   );
 }
 
@@ -198,7 +186,7 @@ function date_ap_style_field_formatter_settings_form($field, $instance, $view_mo
       'use_today' => t('Use today'),
       'cap_today' => t('Capitalize today'),
       'use_dow' => t('Use day of week for current week'),
-      'use_year' => t('Use year'),
+      'use_year' => t('Show current year'),
       'show_time' => t('Show time'),
       'cap_noon' => t('Capitalize noon and midnight'),
       'use_all_day' => t('Show "All Day" instead of midnight'),
