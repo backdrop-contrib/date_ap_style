@@ -8,7 +8,7 @@
  * Date AP Style administration page for callback.
  */
 function date_ap_style_admin_form($form, &$form_state) {
-  $form['#config'] = 'ap_style.settings';
+  $form['#config'] = 'date_ap_style.settings';
   $form['ap_style_config'] = array(
     '#type' => 'fieldset',
     '#title' => t('AP Style Date Display Settings'),
@@ -16,7 +16,7 @@ function date_ap_style_admin_form($form, &$form_state) {
     '#collapsible' => FALSE,
     '#collapsed' => FALSE,
   );
-  $config = config('ap_style.settings');
+  $config = config('date_ap_style.settings');
   $form['ap_style_config']['date_ap_style_defaults'] = array(
     '#type' => 'checkboxes',
     '#title' => t('Display Options'),
