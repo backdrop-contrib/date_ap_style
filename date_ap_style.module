@@ -95,6 +95,7 @@ function date_ap_style_field_formatter_info() {
 function date_ap_style_field_formatter_view($entity_type, $entity, $field, $instance, $langcode, $items, $display) {
   $element = array();
   $settings = $display['settings']['date_ap_style_output'];
+  module_load_include('inc', 'date', 'date.elements');
   switch ($display['type']) {
     case 'date_ap_style':
       foreach ($items as $delta => $item) {
